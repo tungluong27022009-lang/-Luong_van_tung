@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Portfolio cá nhân của Lê Ngọc Hoàng Linh</title>
+    <script>
+        if (!window.location.search.includes('v=23')) {
+            const sep = window.location.search ? '&' : '?';
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=23' + window.location.hash);
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #e11d48;
+            --primary-dark: #be123c;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --dark-bar: #18181b;
+            --bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.65; }
+
+        header {
+            background: var(--dark-bar);
+            color: #ffffff;
+            padding: 14px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fb7185;
+            line-height: 1.15;
+            letter-spacing: 0.4px;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+        nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        nav a:hover {
+            color: #fb7185;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .sound-btn {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sound-btn.active {
+            background: var(--accent);
+            color: #111827;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4c0519 0%, #9f1239 50%, #e11d48 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 52px 20px 54px;
+        }
+        .avatar-circle {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%; background: linear-gradient(135deg, #f59e0b 0%, #fb7185 55%, #e11d48 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            font-weight: 800;
+        }
+        .avatar-circle .av-icon { font-size: 1.7rem; line-height: 1.1; }
+        .avatar-circle .av-text { font-size: 1.15rem; letter-spacing: 0.5px; }
+        .hero h1 {
+            font-size: 2.15rem;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 22px;
+            color: #ffe4e6;
+            font-size: 1.03rem;
+        }
+        .highlight-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .h-tag {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .btn-main {
+            background: var(--accent);
+            color: #111827;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
+            text-align: center;
+        }
+        .btn-main:hover { background: var(--accent-dark); color: #ffffff; }
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 11px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
+            text-align: center;
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+        .social-row span {
+            background: rgba(15, 23, 42, 0.35);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        section { padding: 48px 6%; }
+        .section-banner {
+            border-radius: 16px; padding: 24px 18px;
+            margin-bottom: 26px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+        .banner-about { background: linear-gradient(135deg, #18181b 0%, #9f1239 52%, #e11d48 100%); }
+        .banner-skills { background: linear-gradient(135deg, #4c0519 0%, #e11d48 55%, #f59e0b 100%); }
+        .banner-projects { background: linear-gradient(135deg, #3b0714 0%, #be123c 50%, #fb7185 100%); }
+        .banner-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.4px;
+        }
+        .section-banner h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .section-banner p {
+            font-size: 0.94rem;
+            color: #ffe4e6;
+        }
+
+        .intro-box { text-align: center; max-width: 720px; margin: 0 auto; }
+        .intro-box h2 {
+            color: var(--primary);
+            font-size: 1.95rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        .intro-box p { color: var(--muted); margin-bottom: 16px; font-size: 1rem; }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 20px 0 14px;
+            text-align: left;
+        }
+        .info-item {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .info-item.dream-card {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+        .info-item strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+        .info-item.dream-card strong {
+            color: #92400e;
+        }
+        .info-item span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        .btn-resume {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--accent);
+            color: #111827;
+            padding: 13px 24px;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .btn-resume:hover { background: var(--accent-dark); color: #ffffff; }
+
+        .skills-wrap {
+            background: var(--soft-bg);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .section-heading {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a; margin-bottom: 28px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 86px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .skill-item { margin-bottom: 20px; }
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .skill-percent { color: var(--accent-dark); font-weight: 800; }
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e11d48, #f59e0b);
+            border-radius: 999px;
+        }
+
+        .career-box {
+            margin-top: 28px;
+            background: #f1f5f9;
